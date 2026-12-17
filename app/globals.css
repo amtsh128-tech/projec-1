@@ -1,0 +1,380 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------- */
+/*  Design Tokens                      */
+/* ---------------------------------- */
+@layer base {
+  :root {
+    /* Light theme */
+    --background: 243 244 250;
+    --surface: 255 255 255;
+    --text-primary: 23 24 43;
+    --text-secondary: 119 123 145;
+    --glass-border: 255 255 255;
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-bg-strong: rgba(255, 255, 255, 0.82);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.45);
+    --glass-border-color: rgba(255, 255, 255, 0.75);
+    --glass-border-hover: rgba(255, 255, 255, 0.95);
+    --glass-highlight: rgba(255, 255, 255, 0.9);
+    --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --shadow-glass: 0 8px 32px rgba(23, 24, 43, 0.08);
+    --shadow-glass-hover: 0 16px 48px rgba(23, 24, 43, 0.14);
+    --shadow-float: 0 24px 64px -16px rgba(23, 24, 43, 0.18);
+    --ambient-1: rgba(120, 102, 255, 0.22);
+    --ambient-2: rgba(91, 156, 255, 0.2);
+    --ambient-3: rgba(84, 214, 232, 0.16);
+    --overlay: rgba(23, 24, 43, 0.28);
+    --ring: 120 102 255;
+    color-scheme: light;
+  }
+
+  .dark {
+    /* Dark theme */
+    --background: 17 18 31;
+    --surface: 35 37 62;
+    --text-primary: 255 255 255;
+    --text-secondary: 164 167 189;
+    --glass-border: 255 255 255;
+    --glass-bg: rgba(35, 37, 62, 0.62);
+    --glass-bg-strong: rgba(42, 44, 72, 0.82);
+    --glass-bg-subtle: rgba(35, 37, 62, 0.42);
+    --glass-border-color: rgba(255, 255, 255, 0.1);
+    --glass-border-hover: rgba(255, 255, 255, 0.22);
+    --glass-highlight: rgba(255, 255, 255, 0.06);
+    --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.32);
+    --shadow-glass-hover: 0 16px 48px rgba(0, 0, 0, 0.42);
+    --shadow-float: 0 24px 64px -16px rgba(0, 0, 0, 0.56);
+    --ambient-1: rgba(120, 102, 255, 0.16);
+    --ambient-2: rgba(91, 156, 255, 0.13);
+    --ambient-3: rgba(84, 214, 232, 0.1);
+    --overlay: rgba(8, 9, 17, 0.55);
+    --ring: 169 154 255;
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: var(--glass-border-color);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-sans;
+    transition:
+      background-color 0.45s ease,
+      color 0.35s ease;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* RTL typography */
+  html[dir="rtl"] body {
+    font-family: var(--font-vazirmatn), var(--font-inter), sans-serif;
+  }
+
+  ::selection {
+    background: rgba(120, 102, 255, 0.28);
+    color: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 102, 255, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 102, 255, 0.48);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+/* ---------------------------------- */
+/*  Glassmorphism Core                */
+/* ---------------------------------- */
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--glass-border-color);
+    box-shadow: var(--shadow-glass), var(--glass-inset);
+    transition:
+      background 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .glass-strong {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--glass-border-color);
+    box-shadow: var(--shadow-glass), var(--glass-inset);
+  }
+
+  .glass-subtle {
+    background: var(--glass-bg-subtle);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--glass-border-color);
+  }
+
+  .glass-hover:hover {
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--shadow-glass-hover), var(--glass-inset);
+    transform: translateY(-3px);
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl;
+  }
+
+  .glass-input {
+    background: var(--glass-bg-subtle);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid var(--glass-border-color);
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      background 0.25s ease;
+  }
+  .glass-input:focus {
+    outline: none;
+    border-color: rgba(120, 102, 255, 0.55);
+    box-shadow: 0 0 0 4px rgba(120, 102, 255, 0.16);
+    background: var(--glass-bg);
+  }
+
+  /* Theme-aware hairline borders (used across cards, dividers, inputs) */
+  .border-glass-line {
+    border-color: var(--glass-border-color);
+  }
+  .bg-glass-line {
+    background-color: var(--glass-border-color);
+  }
+  .dark .glass-input:focus {
+    border-color: rgba(169, 154, 255, 0.6);
+    box-shadow: 0 0 0 4px rgba(120, 102, 255, 0.22);
+  }
+
+  /* Ambient gradient canvas behind the whole interface */
+  .ambient-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(1100px 700px at 12% -10%, var(--ambient-1), transparent 60%),
+      radial-gradient(900px 640px at 92% 8%, var(--ambient-2), transparent 62%),
+      radial-gradient(1000px 800px at 55% 110%, var(--ambient-3), transparent 60%),
+      rgb(var(--background));
+    transition: background 0.45s ease;
+  }
+  .ambient-canvas::before,
+  .ambient-canvas::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(90px);
+    opacity: 0.8;
+    animation: float 12s ease-in-out infinite;
+  }
+  .ambient-canvas::before {
+    width: 480px;
+    height: 480px;
+    top: -120px;
+    inset-inline-start: -100px;
+    background: radial-gradient(circle, var(--ambient-1), transparent 70%);
+  }
+  .ambient-canvas::after {
+    width: 560px;
+    height: 560px;
+    bottom: -180px;
+    inset-inline-end: -140px;
+    background: radial-gradient(circle, var(--ambient-2), transparent 70%);
+    animation-delay: -6s;
+  }
+
+  /* Gradient text accent */
+  .text-gradient {
+    background: linear-gradient(120deg, #7866ff 0%, #5b9cff 55%, #54d6e8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border-color);
+    border-radius: 0.75rem;
+  }
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--glass-highlight),
+      transparent
+    );
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  /* Priority / status pill glow dots */
+  .glow-dot {
+    position: relative;
+  }
+  .glow-dot::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    background: inherit;
+    opacity: 0.25;
+    filter: blur(3px);
+  }
+
+  /* Focus ring */
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-transparent;
+  }
+  .focus-ring:focus-visible {
+    box-shadow: 0 0 0 3px rgba(120, 102, 255, 0.35);
+  }
+
+  /* Sidebar link */
+  .nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.875rem;
+    color: rgb(var(--text-secondary));
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .nav-link:hover {
+    background: var(--glass-bg-subtle);
+    color: rgb(var(--text-primary));
+    transform: translateX(2px);
+  }
+  html[dir="rtl"] .nav-link:hover {
+    transform: translateX(-2px);
+  }
+  .nav-link.active {
+    background: linear-gradient(
+      135deg,
+      rgba(120, 102, 255, 0.18),
+      rgba(91, 156, 255, 0.14)
+    );
+    color: #7866ff;
+    box-shadow: var(--glass-inset);
+    border: 1px solid rgba(120, 102, 255, 0.25);
+    padding: calc(0.625rem - 1px) calc(0.875rem - 1px);
+  }
+  .dark .nav-link.active {
+    color: #a99aff;
+    background: linear-gradient(
+      135deg,
+      rgba(120, 102, 255, 0.22),
+      rgba(91, 156, 255, 0.12)
+    );
+    border-color: rgba(169, 154, 255, 0.3);
+  }
+  .nav-link.active::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -0.55rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 60%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #7866ff, #54d6e8);
+  }
+}
+
+/* ---------------------------------- */
+/*  Micro-interactions                 */
+/* ---------------------------------- */
+@layer utilities {
+  .transition-glass {
+    transition:
+      background 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.25s ease;
+  }
+
+  .hover-lift {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glass-hover);
+  }
+
+  .press-scale {
+    transition: transform 0.18s ease;
+  }
+  .press-scale:active {
+    transform: scale(0.96);
+  }
+
+  .stagger-1 { animation-delay: 0.05s; }
+  .stagger-2 { animation-delay: 0.1s; }
+  .stagger-3 { animation-delay: 0.15s; }
+  .stagger-4 { animation-delay: 0.2s; }
+  .stagger-5 { animation-delay: 0.25s; }
+  .stagger-6 { animation-delay: 0.3s; }
+}
+
+/* Recharts tweaks */
+.recharts-default-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.recharts-sector:focus {
+  outline: none;
+}
+.recharts-surface {
+  overflow: visible;
+}
+
+/* RTL fixes for charts & misc */
+html[dir="rtl"] .recharts-text {
+  direction: ltr;
+}
